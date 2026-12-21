@@ -1,0 +1,5 @@
+.env
+.git
+arsiv
+data/app.db*
+__pycache__

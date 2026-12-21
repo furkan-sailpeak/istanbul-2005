@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """python3 server.py [--port 8005]  ->  map: http://localhost:8005   admin: http://localhost:8005/admin
 
-Listens on this computer only. GOOGLE_PLACES_API_KEY and ADMIN_PASSWORD are read from .env.
+Local: listens on this computer only and reads GOOGLE_PLACES_API_KEY and ADMIN_PASSWORD from .env.
+Railway: listens on $PORT, reads the same names from the service variables and keeps app.db on the volume mounted at /data.
+GOOGLE_MAPS_BROWSER_KEY (optional) is the key sent to visitors' browsers; without it the Places key is used for that too.
 Places are in data/places.json. Visitor reports and ratings are in data/app.db; an approved report overrides places.json on the map.
 """
-import argparse, hashlib, hmac, json, os, re, secrets, sqlite3, time, urllib.request
+import argparse, gzip, hashlib, hmac, json, os, re, secrets, signal, sqlite3, sys, time, urllib.request
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
@@ -14,7 +16,9 @@ R = Path(__file__).resolve().parent
 WEB = R / "web"
 STATUSES = ["Aynı yerde faaliyet gösteriyor", "Taşınmış ama hâlâ açık", "İsim veya işletmeci değiştirmiş", "Kapanmış",
             "Geçici olarak kapalı", "Doğrulanamadı"]      # the last one cannot be reported by visitors
-DB = os.environ.get("APP_DB") or str(R / "data/app.db")
+HOSTED = bool(os.environ.get("RAILWAY_ENVIRONMENT_NAME"))      # behind Railway's HTTPS proxy
+DB = os.environ.get("APP_DB") or os.path.join(os.environ.get("RAILWAY_VOLUME_MOUNT_PATH") or R / "data", "app.db")
+SECURE = "; Secure" if HOSTED else ""
 HITS, LOCK, BASE = defaultdict(deque), Lock(), []
 
 
@@ -172,11 +176,15 @@ def decide(b):
 
 
 class H(BaseHTTPRequestHandler):
+    timeout = 30      # drop connections that send nothing
+
     def send(self, body, kind="application/json", code=200, headers=()):
         b = body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)).encode()
+        if len(b) > 1000 and not isinstance(body, bytes) and "gzip" in self.headers.get("Accept-Encoding", ""):
+            b = gzip.compress(b, 5); headers = (*headers, ("Content-Encoding", "gzip"))
         self.send_response(code)
         for k, v in (("Content-Type", kind if isinstance(body, bytes) else kind + "; charset=utf-8"), ("Content-Length", str(len(b))), ("Cache-Control", "no-store"),
-                     ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), *headers):
+                     ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), ("Vary", "Accept-Encoding"), *headers):
             self.send_header(k, v)
         self.end_headers(); self.wfile.write(b)
 
@@ -199,7 +207,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0]
         try:
-            if p == "/": self.send((WEB / "index.html").read_text().replace("__KEY__", setting("GOOGLE_PLACES_API_KEY")), "text/html")
+            if p == "/": self.send((WEB / "index.html").read_text().replace("__KEY__", setting("GOOGLE_MAPS_BROWSER_KEY") or setting("GOOGLE_PLACES_API_KEY")), "text/html")
             elif p == "/admin": self.send((WEB / "admin.html").read_text(), "text/html")
             elif p == "/istanbul.json": self.send((WEB / "istanbul.json").read_text())
             elif p == "/data.json": self.send(current(voter=self.token("ist_voter")))
@@ -225,13 +233,14 @@ class H(BaseHTTPRequestHandler):
             b = json.loads(raw)
             if not isinstance(b, dict):
                 raise Bad("Geçersiz istek.")
-            ip, p = self.client_address[0], self.path
+            # Behind the proxy every connection comes from Railway; it puts the visitor's address in X-Real-IP.
+            ip, p = HOSTED and self.headers.get("X-Real-IP") or self.client_address[0], self.path
             if p == "/api/suggest": self.send(suggest(b, ip))
             elif p == "/api/rate":
                 v = self.token("ist_voter")
                 if not re.fullmatch(r"[\w-]{32}", v):
                     v = secrets.token_urlsafe(24)
-                self.send(rate(b, v, ip), headers=[("Set-Cookie", f"ist_voter={v}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000")])
+                self.send(rate(b, v, ip), headers=[("Set-Cookie", f"ist_voter={v}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000{SECURE}")])
             elif p == "/api/login":
                 pw = setting("ADMIN_PASSWORD")
                 if limited(("login", ip), 8, 600, add=False):
@@ -241,11 +250,11 @@ class H(BaseHTTPRequestHandler):
                 t, now = secrets.token_urlsafe(32), int(time.time())
                 with db() as c:
                     c.execute("delete from sessions where expires<?", (now,)); c.execute("insert into sessions values(?,?)", (digest(t), now + 43200))
-                self.send({"ok": True}, headers=[("Set-Cookie", f"ist_admin={t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200")])
+                self.send({"ok": True}, headers=[("Set-Cookie", f"ist_admin={t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200{SECURE}")])
             elif p == "/api/logout":
                 with db() as c:
                     c.execute("delete from sessions where token=?", (digest(self.token()),))
-                self.send({"ok": True}, headers=[("Set-Cookie", "ist_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0")])
+                self.send({"ok": True}, headers=[("Set-Cookie", f"ist_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0{SECURE}")])
             elif p == "/api/admin/decide": self.admin(); self.send(decide(b))
             else: raise Bad("Bulunamadı.", 404)
         except Bad as e:
@@ -257,9 +266,13 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8005); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=int(os.environ.get("PORT") or 8005)); a = ap.parse_args()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    for k in ("GOOGLE_PLACES_API_KEY", "ADMIN_PASSWORD"):
+        if not setting(k):
+            print(f"WARNING: {k} is not set", flush=True)
     init_db(); BASE = json.loads((R / "data/places.json").read_text())
     for x in BASE:      # places with a write-up count as recommended by the book too
         x["star"] = bool(x["star"] or x["text"])
     print(f"{len(BASE)} locations -> http://localhost:{a.port}  (admin: /admin)", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", a.port), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0" if HOSTED else "127.0.0.1", a.port), H).serve_forever()
