@@ -4,6 +4,8 @@
 
 2005'te gittiğin restoran hâlâ yerinde mi?
 
+**[Haritayı aç →](https://istanbul-2005-production.up.railway.app/)**
+
 Bu harita, 2005 tarihli *İstanbul Kullanma Kılavuzu*'ndaki restoranların bugün ne durumda olduğunu gösteriyor: hangileri açık, hangileri taşındı, hangileri isim değiştirdi, hangileri kapandı.
 
 ## Neler yapabilirsin?
