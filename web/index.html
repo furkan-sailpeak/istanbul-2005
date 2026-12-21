@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>İstanbul restoranları, 2005 → 2027</title>
+<style>
+:root{--ink:#20252b;--mute:#626b74;--line:#e2e5e8;--soft:#f4f6f7;--acc:#17495c;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;height:100vh;height:100dvh;display:flex;font:15px/1.5 -apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html,body{overflow:hidden;overscroll-behavior:none}#browse,#list,#detail{position:relative;overscroll-behavior:contain}#legend label{position:relative}#side{width:390px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}#stage{flex:1;min-width:0;position:relative}#map{position:absolute;inset:0}
+#browse,#detail{display:flex;flex-direction:column;min-height:0;flex:1}header{padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+h1{font:600 23px/1.2 var(--serif);margin:0 0 4px;text-wrap:balance}header p{margin:0 0 14px;color:var(--mute);font-size:14px}
+input[type=search],input[type=text],select,textarea{width:100%;padding:9px 11px;border:1px solid #bcc3c9;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.chk{display:grid;gap:4px;font-size:14px;margin-top:10px}.chk>div{display:flex;align-items:center;gap:4px}.info{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;font:italic 600 13px/18px var(--serif);color:var(--acc);display:flex;align-items:center;justify-content:center}.info::before{content:"";position:absolute;inset:4px;border:1.5px solid currentColor;border-radius:50%}.info[aria-expanded=true]{color:#fff}.info[aria-expanded=true]::before{background:var(--acc);border-color:var(--acc);z-index:-1}.info{position:relative;z-index:0}header .help{background:var(--soft);color:var(--ink);border-radius:8px;padding:9px 12px;margin:0 0 4px;font-size:13.5px}.chk label{cursor:pointer}
+#legend{margin-top:12px;display:grid}#legend label{display:flex;align-items:center;gap:9px;cursor:pointer;padding:3px 6px;margin:0 -6px;border-radius:6px;font-size:14px}#legend label:hover{background:var(--soft)}
+#legend input{position:absolute;opacity:0}#legend label:has(input:focus-visible){outline:2px solid var(--acc)}#legend label:has(input:checked){background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--acc);font-weight:600}#legend b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:9px;padding:3px;margin-top:12px}#tabs button{border:0;background:none;border-radius:7px;padding:8px 4px;cursor:pointer;font-size:14px}#tabs b{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}#tabs [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px #0003}#count .link{padding:0;font-size:13px}#list .n{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}#count{padding:8px 20px;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}#list{overflow:auto;flex:1;min-height:90px}
+#list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #eff1f3;background:none;padding:10px 20px;cursor:pointer}#list button:hover{background:var(--soft)}#list button:focus-visible{outline-offset:-2px}#list small{display:block;color:var(--mute);font-size:13px}
+header p .link{padding:0;text-decoration:underline;font-size:inherit}#intro p{font-size:15px}#cite{position:absolute;right:12px;bottom:28px;background:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--acc);cursor:pointer;box-shadow:0 1px 5px #0004}#cite.has{padding:4px;border-radius:5px}#cite img{display:block;width:72px;height:auto;border-radius:2px}
+dialog{border:0;border-radius:12px;padding:22px 24px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:inherit;box-shadow:0 8px 40px #0005}dialog::backdrop{background:#10202a80}dialog h2{font:600 24px/1.2 var(--serif);margin:0 0 14px}dialog img{float:right;width:110px;margin:0 0 12px 18px;border-radius:3px}dl{margin:0}dt{color:var(--mute);font-size:13px}dd{margin:0 0 8px}dialog p{margin:12px 0;font-size:14px}dialog .btn{margin-top:6px}.score{margin-left:auto;font-weight:600;font-size:14px;background:var(--soft);border-radius:6px;padding:2px 8px}.stars{display:flex;align-items:center;flex-wrap:wrap}.stars button[aria-label]{border:0;background:none;padding:4px 3px;cursor:pointer;line-height:0;border-radius:6px}.stars path{fill:#fff;stroke:#8b929a;stroke-width:1.5;stroke-linejoin:round}.stars .on path{fill:#e0a100;stroke:#a86a00}.stars>.meta{margin:0 12px 0 8px}@media(hover:hover){.stars:has(button[aria-label]:hover) button[aria-label] path{fill:#f3cf6b;stroke:#a86a00}.stars button[aria-label]:hover~button[aria-label] path{fill:#fff!important;stroke:#8b929a!important}}#src{margin:0;padding:6px 20px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}.star{color:#a86a00}svg{flex:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#detail{overflow:auto;padding:14px 20px 28px;display:block}.link{border:0;background:none;padding:6px 0;color:var(--acc);cursor:pointer;font-weight:500}
+#detail h2{font:600 25px/1.2 var(--serif);margin:10px 0 4px;text-wrap:balance}#detail h2:focus{outline:0}.meta{color:var(--mute);font-size:14px;margin:0}
+.badge{display:flex;gap:9px;align-items:center;font-weight:600;background:var(--soft);border-radius:8px;padding:10px 12px;margin:14px 0}
+blockquote{font:16px/1.6 var(--serif);margin:18px 0}h3{font-size:14px;margin:20px 0 4px}#detail p{margin:4px 0;overflow-wrap:anywhere}.pre{white-space:pre-line}a{color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}.btn:hover{background:#0f3645}.btn:disabled{opacity:.6}#ask{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+form fieldset{border:0;padding:0;margin:12px 0}legend,form .l{font-weight:600;font-size:14px;margin:12px 0 4px;display:block;padding:0}form fieldset label{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}form .btn{margin-top:14px}.err{color:#a3192b}
+@media(max-width:760px){body{flex-direction:column-reverse}#side{width:100%;height:58dvh;border:0;border-top:1px solid var(--line)}#stage{width:100%}#cite.has img{width:46px}#browse{overflow:auto;display:block}#list{overflow:visible}header{padding:14px 16px}input,select,textarea{font-size:16px!important}}
+</style></head><body>
+<aside id="side"><div id="browse"><header><h1>İstanbul restoranları, 2005 → 2027</h1><p>İstanbul Kullanma Kılavuzu 2005'teki yerler bugün ne durumda? <button class="link" id="what">Bu site nedir?</button></p>
+<input type="search" id="q" placeholder="İsim veya semt ara" aria-label="İsim veya semt ara"><div class="row"><select id="cat" aria-label="Mutfak"></select><select id="dist" aria-label="Semt"></select></div>
+<div id="tabs" role="group" aria-label="Liste"><button data-t="map" aria-pressed="true">Haritadakiler <b></b></button><button data-t="unk" aria-pressed="false">Bilinmeyenler <b></b></button></div><div id="legend" role="group" aria-label="Duruma göre filtrele"></div>
+<div class="chk"><div><label><input type="checkbox" id="star"> Kitapta önerilen restoranlar <span class="star">★</span></label><button type="button" class="info" aria-expanded="false" aria-controls="h1" aria-label="Kitapta önerilen restoranlar ne demek?">i</button></div><p class="help" id="h1" hidden>Kitapta yıldızla işaretlenen ya da tanıtım yazısı bulunan restoranlar. Ziyaretçilerin verdiği puanlarla ilgisi yok.</p>
+<div><label><input type="checkbox" id="txt"> Tanıtım yazısı olanlar</label><button type="button" class="info" aria-expanded="false" aria-controls="h2" aria-label="Tanıtım yazısı olanlar ne demek?">i</button></div><p class="help" id="h2" hidden>Kitapta yalnızca adresi ve telefonu değil, kısa bir tanıtımı da bulunan restoranlar. Yazıyı okumak için mekâna tıkla.</p></div></header>
+<div id="count" role="status"></div><div id="list"></div><p id="src">İl sınırı: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a></p></div><section id="detail" hidden></section></aside><main id="stage"><div id="map"></div><button id="cite" aria-haspopup="dialog">Kaynakça</button></main>
+<dialog id="intro" aria-labelledby="it"><h2 id="it">Bu site nedir?</h2><img src="/kapak.jpg" alt="İstanbul Kullanma Kılavuzu kapağı" onerror="this.remove()">
+<p>2005'te yayımlanan <i>İstanbul Kullanma Kılavuzu</i>'ndaki restoranların bugün ne durumda olduğunu gösteren bir harita. Hangileri hâlâ açık, hangileri taşındı, hangileri kapandı?</p>
+<p><b>Keşfet.</b> Bir mekâna tıkla, bugünkü durumunu ve varsa kitaptaki tanıtım yazısını oku.</p>
+<p><b>Puan ver.</b> Gittiğin yerlere 5 yıldız üzerinden puan ver, üyelik gerekmez.</p>
+<p><b>Bildiğini paylaş.</b> Birçok mekânın durumunu henüz bilmiyoruz. “Bilinmeyenler” sekmesinden semtini seç, tanıdığın varsa “Bilgi ver” düğmesiyle yaz, incelendikten sonra haritaya eklenir.</p>
+<button class="btn" id="ix" autofocus>Haritayı keşfet</button></dialog>
+<dialog id="src2" aria-labelledby="st"><h2 id="st">Kaynakça</h2><div id="sb"></div><button class="btn" id="sx">Kapat</button></dialog>
+<script>
+const O="Aynı yerde faaliyet gösteriyor",T="Taşınmış ama hâlâ açık",C="Kapanmış",G="Geçici olarak kapalı",U="Doğrulanamadı",N="İsim veya işletmeci değiştirmiş";
+const S={[O]:["#12a594","M10 3a7 7 0 1 0 .01 0z"],[T]:["#4a3aa7","M10 2.5 18 17H2z"],[N]:["#e08a00","M10 1.5 18.5 10 10 18.5 1.5 10z"],
+[C]:["#b3202f","M6 2.5 10 6.5 14 2.5 17.5 6 13.5 10 17.5 14 14 17.5 10 13.5 6 17.5 2.5 14 6.5 10 2.5 6z"],[G]:["#b3202f","M4 4h12v12H4z",1],[U]:["#8b929a","M10 5.5a4.5 4.5 0 1 0 .01 0z",1]};
+const L={[O]:"Aynı yerde, açık",[T]:"Taşınmış, hâlâ açık",[N]:"İsim veya işletmeci değişmiş",[C]:"Kapanmış",[G]:"Geçici olarak kapalı",[U]:"Bilinmiyor"};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),low=s=>s.toLocaleLowerCase("tr");
+const svg=(s,z=16)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path d="${S[s][1]}" fill="${S[s][2]?"#fff":S[s][0]}" stroke="${S[s][2]?S[s][0]:"#fff"}" stroke-width="${s==U?2:S[s][2]?3:1.3}"/></svg>`;
+let D=[],map,ring,sel,last;const M={};
+const addrLabel=s=>s==T?"Yeni adresi":s==C||s==G?"Kapanmadan önceki adresi":"Adresi";
+function show(d,pan){sel=d;$("browse").hidden=true;$("detail").hidden=false;
+ const u=/^https:\/\//.test(d.url)?d.url:"",now=[d.today,d.todayAddr].filter(Boolean).map(esc).join("<br>");
+ $("detail").innerHTML=`<button class="link" id="back">← Listeye dön</button><h2 tabindex="-1">${esc(d.name)}</h2><p class="meta">${esc(d.cat)}, ${esc(d.district)}${d.star?'<br><span class="star">★</span> Kitapta önerilen':""}</p>
+ <div class="badge">${svg(d.status,18)}${L[d.status]}</div><div id="rate"></div>${d.note?`<p class="pre">${esc(d.note)}</p>`:""}
+ ${now?`<h3>${d.today?"Bugünkü kaydı":addrLabel(d.status)}</h3><p>${now}</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Google Haritalar'da aç</a></p>`:""}`:""}
+ ${d.text?`<h3>Kitapta ne yazıyordu?</h3><blockquote>${esc(d.text)}</blockquote>`:""}
+ <h3>2005 bilgileri</h3>${d.addr?`<p>${esc(d.addr)}</p>`:""}<p>${esc(d.phones.replaceAll("; ",", "))||"Telefon yok"}</p><p class="meta">Kitapta sayfa ${esc(d.page)}</p>
+ ${d.approx?'<p class="meta">Yalnızca semtini bildiğimiz için haritada gösterilmiyor.</p>':""}
+ <div id="ask"><p>Burayı biliyor musun?</p><button class="btn" id="open">Bilgi ver</button></div>`;
+ stars(d);$("back").onclick=back;$("open").onclick=form;$("detail").scrollTop=0;$("detail").querySelector("h2").focus({preventScroll:true});
+ ring.setPosition(d);ring.setVisible(!d.approx);if(d.approx){if(pan)goDist(d.district)}else if(pan){map.panTo(d);if(map.getZoom()<15)map.setZoom(15)}}
+const num=x=>x.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
+function stars(d,err,focus){$("rate").innerHTML=`<p id="avg" role="status">${d.votes?`<b>${num(d.avg)}</b> / 5 <span class="meta">(${d.votes} oy)</span>`:'<span class="meta">Henüz puan yok</span>'}</p>
+ <div class="stars" role="group" aria-label="Puan ver">${[1,2,3,4,5].map(i=>`<button data-n="${i}" class="${i<=d.mine?"on":""}" aria-pressed="${i==d.mine}" aria-label="${i} yıldız"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></button>`).join("")}<span class="meta">${d.mine?`Puanın: ${d.mine}`:"Puan ver"}</span>${d.mine?'<button class="link" data-n="0">Puanı sil</button>':""}</div>${err?`<p class="err" role="alert">${esc(err)}</p>`:""}`;
+ if(focus)$("rate").querySelector(`[data-n="${d.mine||1}"]`).focus();
+ $("rate").onclick=async e=>{const b=e.target.closest("[data-n]");if(!b)return;$("rate").querySelectorAll("button").forEach(x=>x.disabled=true);let er="";
+  try{const r=await fetch("/api/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:d.id,rating:+b.dataset.n})}),j=await r.json();if(!r.ok)throw Error(j.error);
+   Object.assign(d,j);const x=D.find(x=>x.id==d.id);if(x)Object.assign(x,j);draw()}catch(x){er=x instanceof TypeError?"Puan kaydedilemedi. Yeniden dene.":x.message}
+  if(sel?.id==d.id)stars(d,er,true)}}
+function back(){const id=sel?.id;sel=null;ring.setVisible(false);$("detail").hidden=true;$("browse").hidden=false;$("list").querySelector(`[data-id="${id}"]`)?.focus()}
+function form(){$("ask").innerHTML=`<form id="f"><h3>Bu mekân hakkında ne biliyorsun?</h3><fieldset><legend>Durumu</legend>${Object.keys(S).filter(s=>s!=U).map(s=>`<label><input type="radio" name="status" value="${s}" required>${svg(s)}${L[s]}</label>`).join("")}</fieldset>
+ <label class="l" for="fa" id="fal">Adresi (isteğe bağlı)</label><input type="text" id="fa" maxlength="300" placeholder="Cadde, numara, semt">
+ <label class="l" for="fc">Yorumun (isteğe bağlı)</label><textarea id="fc" rows="4" maxlength="1000" placeholder="Ne zaman kapandı, nereye taşındı, yeni adı ne?"></textarea>
+ <p class="err" id="fe" role="alert"></p><button class="btn">Gönder</button> <button type="button" class="link" id="fx" style="margin-left:12px">Vazgeç</button></form>`;
+ const f=$("f"),d=sel;f.onchange=()=>{const s=f.elements.status.value;if(s)$("fal").textContent=addrLabel(s)+" (isteğe bağlı)"};$("fx").onclick=()=>show(d);f.elements.status[0].focus();
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector(".btn");b.disabled=true;$("fe").textContent="";
+  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:d.id,status:f.elements.status.value,address:$("fa").value,comment:$("fc").value})}),j=await r.json();
+   if(!r.ok)throw Error(j.error);$("ask").innerHTML='<p role="status"><b>Teşekkürler, bildirimin ulaştı.</b><br>İncelendikten sonra haritada görünecek.</p>'}
+  catch(x){b.disabled=false;$("fe").textContent=x instanceof TypeError?"Gönderilemedi. Bağlantını kontrol edip yeniden dene.":x.message}}}
+let tab="map";
+const row=d=>`<button data-id="${d.id}">${svg(d.status)}<span>${esc(d.name)}${d.star?' <span class="star">★</span>':""}<small>${esc(d.district)}, ${esc(d.cat)}<span class="sr">, ${L[d.status]}</span></small></span>${d.votes?`<span class="score" title="${d.votes} oy">${num(d.avg)}<span class="sr"> puan, 5 üzerinden</span></span>`:""}</button>`;
+function draw(){const q=low($("q").value.trim()),dist=$("dist").value,on=new Set([...document.querySelectorAll("#legend input:checked")].map(e=>e.value)),n={};
+ const base=D.filter(d=>(!q||low(d.name+" "+d.district).includes(q))&&(!$("cat").value||d.cat==$("cat").value)&&(!dist||d.district==dist)&&(!$("star").checked||d.star)&&(!$("txt").checked||d.text));
+ base.forEach(d=>n[d.status]=(n[d.status]||0)+1);document.querySelectorAll("#legend b").forEach(b=>b.textContent=n[b.dataset.s]||0);
+ const known=base.filter(d=>d.status!=U),unk=base.filter(d=>d.status==U),v=known.filter(d=>!on.size||on.has(d.status)),ids=new Set(v.map(d=>d.id));
+ for(const d of D){const m=M[d.id];if(m&&m.getVisible()!=ids.has(d.id))m.setVisible(ids.has(d.id))}
+ document.querySelectorAll("#tabs button").forEach(b=>{const u=b.dataset.t=="unk";b.setAttribute("aria-pressed",b.dataset.t==tab);b.querySelector("b").textContent=(u?unk:known).length});$("legend").hidden=tab=="unk";
+ const none="Bu filtrelere uyan mekân yok.";
+ if(tab=="map"){$("count").innerHTML=(v.length?`${v.length} mekân`:none)+(on.size?' &nbsp; <button class="link" id="clr">Tümünü göster</button>':"");$("list").innerHTML=v.map(row).join("");return}
+ if(dist||q){$("count").innerHTML=`${dist?'<button class="link" id="alld">← Tüm semtler</button> &nbsp; ':""}${unk.length?`${dist?esc(dist)+": ":""}durumu bilinmeyen ${unk.length} mekân`:none}`;$("list").innerHTML=unk.map(row).join("");return}
+ const g={};unk.forEach(d=>g[d.district]=(g[d.district]||0)+1);$("count").textContent=unk.length?"Mekânları görmek için semt seç":none;
+ $("list").innerHTML=Object.keys(g).sort((a,b)=>a.localeCompare(b,"tr")).map(x=>`<button data-d="${esc(x)}"><span>${esc(x)}</span><span class="n">${g[x]}</span></button>`).join("")}
+function goDist(x){const p=D.filter(d=>d.district==x),c=p.find(d=>d.approx)||p[0];if(c){map.panTo(c);map.setZoom(14)}}
+let ic={};
+async function refresh(){const t=await(await fetch("/data.json")).text();if(t==last)return;last=t;D=JSON.parse(t);
+ for(const d of D){let m=M[d.id];if(d.approx){if(m){m.setMap(null);delete M[d.id]}continue}if(!m){m=M[d.id]=new google.maps.Marker({map});m.addListener("click",()=>show(D.find(x=>x.id==d.id)))}
+  m.setOptions({position:d,icon:ic[d.status],title:`${d.name}, ${L[d.status]}`,zIndex:d.status==U?1:5})}}
+async function init(){map=new google.maps.Map($("map"),{center:{lat:41.045,lng:29.01},zoom:12,mapTypeControl:false,cameraControlOptions:{position:google.maps.ControlPosition.RIGHT_CENTER},zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_CENTER},streetViewControl:false,restriction:{latLngBounds:{south:40.72,north:41.69,west:27.95,east:29.98},strictBounds:true},styles:[{stylers:[{saturation:-75},{lightness:12}]},{featureType:"poi",stylers:[{visibility:"off"}]},{featureType:"transit",stylers:[{visibility:"off"}]}]});
+ const edge=(await(await fetch("/istanbul.json")).json()).map(([lat,lng])=>({lat,lng})),box=[[39,25],[39,33],[43,33],[43,25]].map(([lat,lng])=>({lat,lng}));
+ const area=r=>r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p.lng*q.lat-q.lng*p.lat},0);if(area(edge)>0==area(box)>0)edge.reverse();
+ new google.maps.Polygon({map,paths:[box,edge],fillColor:"#eceff1",fillOpacity:1,strokeColor:"#9aa5ad",strokeWeight:1,clickable:false,geodesic:false});
+ for(const s in S){const z=s==U?14:20;ic[s]={url:"data:image/svg+xml,"+encodeURIComponent(svg(s,z)),anchor:new google.maps.Point(z/2,z/2)}}
+ ring=new google.maps.Marker({map,visible:false,clickable:false,zIndex:9,icon:{path:google.maps.SymbolPath.CIRCLE,scale:17,strokeColor:"#17495c",strokeWeight:3,fillOpacity:0}});
+ $("legend").innerHTML=Object.keys(S).filter(s=>s!=U).map(s=>`<label><input type="checkbox" value="${s}">${svg(s)}<span>${L[s]}</span><b data-s="${s}"></b></label>`).join("");
+ await refresh();const fill=(id,k,all)=>$(id).innerHTML=`<option value="">${all}</option>`+[...new Set(D.map(d=>d[k]))].sort((a,b)=>a.localeCompare(b,"tr")).map(x=>`<option>${esc(x)}</option>`).join("");
+ fill("cat","cat","Tüm mutfaklar");fill("dist","district","Tüm semtler");
+ $("browse").addEventListener("input",draw);$("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.d){$("dist").value=b.dataset.d;goDist(b.dataset.d);draw();$("list").scrollTop=0;$("alld")?.focus()}else show(D.find(d=>d.id==b.dataset.id),true)};
+ $("dist").addEventListener("change",()=>{if($("dist").value)goDist($("dist").value)});$("count").onclick=e=>{if(e.target.id=="clr"){document.querySelectorAll("#legend input").forEach(i=>i.checked=false);draw();$("legend").querySelector("input").focus()}if(e.target.id=="alld"){$("dist").value="";draw();$("list").querySelector("button")?.focus()}};
+ $("tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;draw();$("list").scrollTop=0}};draw();window.ready=1;
+ addEventListener("keydown",e=>{if(e.key=="Escape"&&sel&&!$("f"))back()});
+ const again=async()=>{if(document.hidden)return;const o=last;try{await refresh()}catch{return}if(o==last)return;draw();if(sel&&!$("f"))show(D.find(d=>d.id==sel.id))};
+ setInterval(again,30000);addEventListener("focus",again)}
+fetch("/kaynak.json").then(r=>r.json()).then(k=>{if(k.cover){$("cite").className="has";$("cite").setAttribute("aria-label","Kaynakça");$("cite").innerHTML='<img src="/kapak.jpg" alt="">'}
+ $("sb").innerHTML=`${k.cover?`<img src="/kapak.jpg" alt="${esc(k.fields.Eser)} kapağı">`:""}<dl>${Object.entries(k.fields).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+ <p>Mekân listesi, 2005 bilgileri ve tanıtım yazıları bu kitaptan alınmıştır. Kitabın ve kapağının hakları sahiplerine aittir.</p>
+ <p>Bugünkü durum bilgileri Google Haritalar, web kaynakları ve ziyaretçi bildirimlerine dayanır. İl sınırı: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a>.</p>`});
+const seen=()=>{try{return localStorage.getItem("intro")}catch{return null}};
+$("what").onclick=()=>$("intro").showModal();$("ix").onclick=()=>$("intro").close();$("intro").onclick=e=>{if(e.target==$("intro"))$("intro").close()};
+$("intro").onclose=()=>{try{localStorage.setItem("intro","1")}catch{}};if(!seen())$("intro").showModal();
+document.querySelectorAll(".info").forEach(b=>b.onclick=()=>{const p=$(b.getAttribute("aria-controls"));p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden)});
+$("cite").onclick=()=>$("src2").showModal();$("sx").onclick=()=>$("src2").close();$("src2").onclick=e=>{if(e.target==$("src2"))$("src2").close()};
+window.gm_authFailure=()=>$("map").textContent="Harita yüklenemedi.";
+</script><script async src="https://maps.googleapis.com/maps/api/js?key=__KEY__&loading=async&language=tr&region=TR&callback=init"></script></body></html>
