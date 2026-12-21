@@ -2,8 +2,19 @@
 
 <img src="web/kapak.jpg" alt="İstanbul Kullanma Kılavuzu 1/2005 kapağı" width="200" align="right">
 
-2005 tarihli *İstanbul Kullanma Kılavuzu*'ndaki 598 restoran kaydı bugün ne durumda? Açık, taşınmış, isim değiştirmiş ve kapanmış yerleri gösteren harita. Ziyaretçiler puan verebilir ve bilgi gönderebilir, bilgiler yönetici onayından sonra yayımlanır.
+2005'te gittiğin restoran hâlâ yerinde mi?
 
-## Lisans
+Bu harita, 2005 tarihli *İstanbul Kullanma Kılavuzu*'ndaki restoranların bugün ne durumda olduğunu gösteriyor: hangileri açık, hangileri taşındı, hangileri isim değiştirdi, hangileri kapandı.
 
-Kod [MIT](LICENSE) lisanslıdır. Lisans şunları kapsamaz: kitabın kapağı ve tanıtım yazıları (hakları sahiplerine aittir), Google Haritalar verileri ve il sınırı (© OpenStreetMap katkıcıları, ODbL).
+## Neler yapabilirsin?
+
+- **Keşfet:** Semte, mutfağa ya da duruma göre filtrele, aradığın yeri ismiyle bul.
+- **2005'i oku:** Kitapta tanıtılan restoranların o günkü yazılarına göz at.
+- **Puan ver:** Gittiğin yerleri 5 yıldız üzerinden değerlendir, üyelik gerekmez.
+- **Bildiğini paylaş:** 598 kaydın 328'inin bugünkü durumunu henüz bilmiyoruz. “Bilinmeyenler” sekmesinden semtini seç, tanıdığın bir yer varsa “Bilgi ver” ile yaz. İncelendikten sonra haritaya eklenir.
+
+Durumlar en son Aralık 2026'da kontrol edildi. Bir yere gitmeden önce açık olup olmadığını ayrıca teyit et.
+
+---
+
+<sub>Kod [MIT](LICENSE) lisanslıdır. Kitabın kapağı ve tanıtım yazılarının hakları sahiplerine aittir. Harita verileri Google Haritalar'dan, il sınırı © OpenStreetMap katkıcılarından (ODbL) alınmıştır.</sub>
