@@ -17,4 +17,4 @@ Durumlar en son Aralık 2026'da kontrol edildi. Bir yere gitmeden önce açık o
 
 ---
 
-<sub>Kod [MIT](LICENSE) lisanslıdır. Kitabın kapağı ve tanıtım yazılarının hakları sahiplerine aittir. Harita verileri Google Haritalar'dan, il sınırı © OpenStreetMap katkıcılarından (ODbL) alınmıştır.</sub>
+<sub>Kod [MIT](LICENSE) lisanslıdır. Kitabın kapağı ve tanıtım yazılarının hakları sahiplerine aittir. Harita ve il sınırı © OpenStreetMap katkıcıları (ODbL). Güncel durum bilgilerinde Google Haritalar'dan da yararlanılmıştır.</sub>

@@ -3,7 +3,7 @@
 
 Local: listens on this computer only and reads GOOGLE_PLACES_API_KEY and ADMIN_PASSWORD from .env.
 Railway: listens on $PORT, reads the same names from the service variables and keeps app.db on the volume mounted at /data.
-GOOGLE_MAPS_BROWSER_KEY (optional) is the key sent to visitors' browsers; without it the Places key is used for that too.
+The map is OpenStreetMap data from openfreemap.org (style: web/harita.json) and needs no key. The Google key stays on the server, to find the address of approved reports.
 Places are in data/places.json. Visitor reports and ratings are in data/app.db; an approved report overrides places.json on the map.
 """
 import argparse, gzip, hashlib, hmac, json, os, re, secrets, signal, sqlite3, sys, time, urllib.request
@@ -14,6 +14,8 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parent
 WEB = R / "web"
+ASSETS = {"/leaflet/leaflet.js": "text/javascript", "/leaflet/leaflet.css": "text/css", "/maplibre/maplibre-gl.js": "text/javascript",
+          "/maplibre/maplibre-gl.css": "text/css", "/maplibre/leaflet-maplibre-gl.js": "text/javascript", "/harita.json": "application/json"}
 STATUSES = ["Aynı yerde faaliyet gösteriyor", "Taşınmış ama hâlâ açık", "İsim veya işletmeci değiştirmiş", "Kapanmış",
             "Geçici olarak kapalı", "Doğrulanamadı"]      # the last one cannot be reported by visitors
 HOSTED = bool(os.environ.get("RAILWAY_ENVIRONMENT_NAME"))      # behind Railway's HTTPS proxy
@@ -178,12 +180,12 @@ def decide(b):
 class H(BaseHTTPRequestHandler):
     timeout = 30      # drop connections that send nothing
 
-    def send(self, body, kind="application/json", code=200, headers=()):
+    def send(self, body, kind="application/json", code=200, headers=(), cache="no-store"):
         b = body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)).encode()
         if len(b) > 1000 and not isinstance(body, bytes) and "gzip" in self.headers.get("Accept-Encoding", ""):
             b = gzip.compress(b, 5); headers = (*headers, ("Content-Encoding", "gzip"))
         self.send_response(code)
-        for k, v in (("Content-Type", kind if isinstance(body, bytes) else kind + "; charset=utf-8"), ("Content-Length", str(len(b))), ("Cache-Control", "no-store"),
+        for k, v in (("Content-Type", kind if isinstance(body, bytes) else kind + "; charset=utf-8"), ("Content-Length", str(len(b))), ("Cache-Control", cache),
                      ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), ("Vary", "Accept-Encoding"), *headers):
             self.send_header(k, v)
         self.end_headers(); self.wfile.write(b)
@@ -207,8 +209,9 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0]
         try:
-            if p == "/": self.send((WEB / "index.html").read_text().replace("__KEY__", setting("GOOGLE_MAPS_BROWSER_KEY") or setting("GOOGLE_PLACES_API_KEY")), "text/html")
+            if p == "/": self.send((WEB / "index.html").read_text(), "text/html")
             elif p == "/admin": self.send((WEB / "admin.html").read_text(), "text/html")
+            elif p in ASSETS: self.send((WEB / p[1:]).read_text(), ASSETS[p], cache="max-age=86400")
             elif p == "/istanbul.json": self.send((WEB / "istanbul.json").read_text())
             elif p == "/data.json": self.send(current(voter=self.token("ist_voter")))
             elif p == "/kaynak.json":

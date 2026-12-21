@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>İstanbul restoranları, 2005 → 2027</title>
+<link rel="icon" href="data:,"><title>İstanbul restoranları, 2005 → 2027</title><link rel="stylesheet" href="/leaflet/leaflet.css"><link rel="stylesheet" href="/maplibre/maplibre-gl.css">
 <style>
 :root{--ink:#20252b;--mute:#626b74;--line:#e2e5e8;--soft:#f4f6f7;--acc:#17495c;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;height:100vh;height:100dvh;display:flex;font:15px/1.5 -apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
 button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-html,body{overflow:hidden;overscroll-behavior:none}#browse,#list,#detail{position:relative;overscroll-behavior:contain}#legend label{position:relative}#side{width:390px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}#stage{flex:1;min-width:0;position:relative}#map{position:absolute;inset:0}
+html,body{overflow:hidden;overscroll-behavior:none}#browse,#list,#detail{position:relative;overscroll-behavior:contain}#legend label{position:relative}#side{width:390px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}#stage{flex:1;min-width:0;position:relative}#map{position:absolute;inset:0;z-index:0;background:#eceff1;font:inherit}.leaflet-tile{filter:grayscale(.9) brightness(1.08)}#map .leaflet-control-attribution{font-size:11px}
 #browse,#detail{display:flex;flex-direction:column;min-height:0;flex:1}header{padding:20px 20px 14px;border-bottom:1px solid var(--line)}
 h1{font:600 23px/1.2 var(--serif);margin:0 0 4px;text-wrap:balance}header p{margin:0 0 14px;color:var(--mute);font-size:14px}
 input[type=search],input[type=text],select,textarea{width:100%;padding:9px 11px;border:1px solid #bcc3c9;border-radius:8px;background:#fff}
@@ -28,7 +28,7 @@ form fieldset{border:0;padding:0;margin:12px 0}legend,form .l{font-weight:600;fo
 <div id="tabs" role="group" aria-label="Liste"><button data-t="map" aria-pressed="true">Haritadakiler <b></b></button><button data-t="unk" aria-pressed="false">Bilinmeyenler <b></b></button></div><div id="legend" role="group" aria-label="Duruma göre filtrele"></div>
 <div class="chk"><div><label><input type="checkbox" id="star"> Kitapta önerilen restoranlar <span class="star">★</span></label><button type="button" class="info" aria-expanded="false" aria-controls="h1" aria-label="Kitapta önerilen restoranlar ne demek?">i</button></div><p class="help" id="h1" hidden>Kitapta yıldızla işaretlenen ya da tanıtım yazısı bulunan restoranlar. Ziyaretçilerin verdiği puanlarla ilgisi yok.</p>
 <div><label><input type="checkbox" id="txt"> Tanıtım yazısı olanlar</label><button type="button" class="info" aria-expanded="false" aria-controls="h2" aria-label="Tanıtım yazısı olanlar ne demek?">i</button></div><p class="help" id="h2" hidden>Kitapta yalnızca adresi ve telefonu değil, kısa bir tanıtımı da bulunan restoranlar. Yazıyı okumak için mekâna tıkla.</p></div></header>
-<div id="count" role="status"></div><div id="list"></div><p id="src">İl sınırı: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a></p></div><section id="detail" hidden></section></aside><main id="stage"><div id="map"></div><button id="cite" aria-haspopup="dialog">Kaynakça</button></main>
+<div id="count" role="status"></div><div id="list"></div><p id="src">Harita ve il sınırı: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a></p></div><section id="detail" hidden></section></aside><main id="stage"><div id="map"></div><button id="cite" aria-haspopup="dialog">Kaynakça</button></main>
 <dialog id="intro" aria-labelledby="it"><h2 id="it">Bu site nedir?</h2><img src="/kapak.jpg" alt="İstanbul Kullanma Kılavuzu kapağı" onerror="this.remove()">
 <p>2005'te yayımlanan <i>İstanbul Kullanma Kılavuzu</i>'ndaki restoranların bugün ne durumda olduğunu gösteren bir harita. Hangileri hâlâ açık, hangileri taşındı, hangileri kapandı?</p>
 <p><b>Keşfet.</b> Bir mekâna tıkla, bugünkü durumunu ve varsa kitaptaki tanıtım yazısını oku.</p>
@@ -36,14 +36,14 @@ form fieldset{border:0;padding:0;margin:12px 0}legend,form .l{font-weight:600;fo
 <p><b>Bildiğini paylaş.</b> Birçok mekânın durumunu henüz bilmiyoruz. “Bilinmeyenler” sekmesinden semtini seç, tanıdığın varsa “Bilgi ver” düğmesiyle yaz, incelendikten sonra haritaya eklenir.</p>
 <button class="btn" id="ix" autofocus>Haritayı keşfet</button></dialog>
 <dialog id="src2" aria-labelledby="st"><h2 id="st">Kaynakça</h2><div id="sb"></div><button class="btn" id="sx">Kapat</button></dialog>
-<script>
+<script src="/leaflet/leaflet.js"></script><script src="/maplibre/maplibre-gl.js"></script><script src="/maplibre/leaflet-maplibre-gl.js"></script><script>
 const O="Aynı yerde faaliyet gösteriyor",T="Taşınmış ama hâlâ açık",C="Kapanmış",G="Geçici olarak kapalı",U="Doğrulanamadı",N="İsim veya işletmeci değiştirmiş";
 const S={[O]:["#12a594","M10 3a7 7 0 1 0 .01 0z"],[T]:["#4a3aa7","M10 2.5 18 17H2z"],[N]:["#e08a00","M10 1.5 18.5 10 10 18.5 1.5 10z"],
 [C]:["#b3202f","M6 2.5 10 6.5 14 2.5 17.5 6 13.5 10 17.5 14 14 17.5 10 13.5 6 17.5 2.5 14 6.5 10 2.5 6z"],[G]:["#b3202f","M4 4h12v12H4z",1],[U]:["#8b929a","M10 5.5a4.5 4.5 0 1 0 .01 0z",1]};
 const L={[O]:"Aynı yerde, açık",[T]:"Taşınmış, hâlâ açık",[N]:"İsim veya işletmeci değişmiş",[C]:"Kapanmış",[G]:"Geçici olarak kapalı",[U]:"Bilinmiyor"};
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),low=s=>s.toLocaleLowerCase("tr");
 const svg=(s,z=16)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path d="${S[s][1]}" fill="${S[s][2]?"#fff":S[s][0]}" stroke="${S[s][2]?S[s][0]:"#fff"}" stroke-width="${s==U?2:S[s][2]?3:1.3}"/></svg>`;
-let D=[],map,ring,sel,last;const M={};
+const F=window.leaflet;let D=[],map,ring,sel,last;const M={};
 const addrLabel=s=>s==T?"Yeni adresi":s==C||s==G?"Kapanmadan önceki adresi":"Adresi";
 function show(d,pan){sel=d;$("browse").hidden=true;$("detail").hidden=false;
  const u=/^https:\/\//.test(d.url)?d.url:"",now=[d.today,d.todayAddr].filter(Boolean).map(esc).join("<br>");
@@ -55,7 +55,7 @@ function show(d,pan){sel=d;$("browse").hidden=true;$("detail").hidden=false;
  ${d.approx?'<p class="meta">Yalnızca semtini bildiğimiz için haritada gösterilmiyor.</p>':""}
  <div id="ask"><p>Burayı biliyor musun?</p><button class="btn" id="open">Bilgi ver</button></div>`;
  stars(d);$("back").onclick=back;$("open").onclick=form;$("detail").scrollTop=0;$("detail").querySelector("h2").focus({preventScroll:true});
- ring.setPosition(d);ring.setVisible(!d.approx);if(d.approx){if(pan)goDist(d.district)}else if(pan){map.panTo(d);if(map.getZoom()<15)map.setZoom(15)}}
+ if(d.approx){ring.remove();if(pan)goDist(d.district)}else{ring.setLatLng(d).addTo(map);if(pan)map.setView(d,Math.max(map.getZoom(),15))}}
 const num=x=>x.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
 function stars(d,err,focus){$("rate").innerHTML=`<p id="avg" role="status">${d.votes?`<b>${num(d.avg)}</b> / 5 <span class="meta">(${d.votes} oy)</span>`:'<span class="meta">Henüz puan yok</span>'}</p>
  <div class="stars" role="group" aria-label="Puan ver">${[1,2,3,4,5].map(i=>`<button data-n="${i}" class="${i<=d.mine?"on":""}" aria-pressed="${i==d.mine}" aria-label="${i} yıldız"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></button>`).join("")}<span class="meta">${d.mine?`Puanın: ${d.mine}`:"Puan ver"}</span>${d.mine?'<button class="link" data-n="0">Puanı sil</button>':""}</div>${err?`<p class="err" role="alert">${esc(err)}</p>`:""}`;
@@ -64,7 +64,7 @@ function stars(d,err,focus){$("rate").innerHTML=`<p id="avg" role="status">${d.v
   try{const r=await fetch("/api/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:d.id,rating:+b.dataset.n})}),j=await r.json();if(!r.ok)throw Error(j.error);
    Object.assign(d,j);const x=D.find(x=>x.id==d.id);if(x)Object.assign(x,j);draw()}catch(x){er=x instanceof TypeError?"Puan kaydedilemedi. Yeniden dene.":x.message}
   if(sel?.id==d.id)stars(d,er,true)}}
-function back(){const id=sel?.id;sel=null;ring.setVisible(false);$("detail").hidden=true;$("browse").hidden=false;$("list").querySelector(`[data-id="${id}"]`)?.focus()}
+function back(){const id=sel?.id;sel=null;ring.remove();$("detail").hidden=true;$("browse").hidden=false;$("list").querySelector(`[data-id="${id}"]`)?.focus()}
 function form(){$("ask").innerHTML=`<form id="f"><h3>Bu mekân hakkında ne biliyorsun?</h3><fieldset><legend>Durumu</legend>${Object.keys(S).filter(s=>s!=U).map(s=>`<label><input type="radio" name="status" value="${s}" required>${svg(s)}${L[s]}</label>`).join("")}</fieldset>
  <label class="l" for="fa" id="fal">Adresi (isteğe bağlı)</label><input type="text" id="fa" maxlength="300" placeholder="Cadde, numara, semt">
  <label class="l" for="fc">Yorumun (isteğe bağlı)</label><textarea id="fc" rows="4" maxlength="1000" placeholder="Ne zaman kapandı, nereye taşındı, yeni adı ne?"></textarea>
@@ -80,24 +80,29 @@ function draw(){const q=low($("q").value.trim()),dist=$("dist").value,on=new Set
  const base=D.filter(d=>(!q||low(d.name+" "+d.district).includes(q))&&(!$("cat").value||d.cat==$("cat").value)&&(!dist||d.district==dist)&&(!$("star").checked||d.star)&&(!$("txt").checked||d.text));
  base.forEach(d=>n[d.status]=(n[d.status]||0)+1);document.querySelectorAll("#legend b").forEach(b=>b.textContent=n[b.dataset.s]||0);
  const known=base.filter(d=>d.status!=U),unk=base.filter(d=>d.status==U),v=known.filter(d=>!on.size||on.has(d.status)),ids=new Set(v.map(d=>d.id));
- for(const d of D){const m=M[d.id];if(m&&m.getVisible()!=ids.has(d.id))m.setVisible(ids.has(d.id))}
+ for(const d of D){const m=M[d.id];if(m&&map.hasLayer(m)!=ids.has(d.id))ids.has(d.id)?m.addTo(map):m.remove()}
  document.querySelectorAll("#tabs button").forEach(b=>{const u=b.dataset.t=="unk";b.setAttribute("aria-pressed",b.dataset.t==tab);b.querySelector("b").textContent=(u?unk:known).length});$("legend").hidden=tab=="unk";
  const none="Bu filtrelere uyan mekân yok.";
  if(tab=="map"){$("count").innerHTML=(v.length?`${v.length} mekân`:none)+(on.size?' &nbsp; <button class="link" id="clr">Tümünü göster</button>':"");$("list").innerHTML=v.map(row).join("");return}
  if(dist||q){$("count").innerHTML=`${dist?'<button class="link" id="alld">← Tüm semtler</button> &nbsp; ':""}${unk.length?`${dist?esc(dist)+": ":""}durumu bilinmeyen ${unk.length} mekân`:none}`;$("list").innerHTML=unk.map(row).join("");return}
  const g={};unk.forEach(d=>g[d.district]=(g[d.district]||0)+1);$("count").textContent=unk.length?"Mekânları görmek için semt seç":none;
  $("list").innerHTML=Object.keys(g).sort((a,b)=>a.localeCompare(b,"tr")).map(x=>`<button data-d="${esc(x)}"><span>${esc(x)}</span><span class="n">${g[x]}</span></button>`).join("")}
-function goDist(x){const p=D.filter(d=>d.district==x),c=p.find(d=>d.approx)||p[0];if(c){map.panTo(c);map.setZoom(14)}}
+function goDist(x){const p=D.filter(d=>d.district==x),c=p.find(d=>d.approx)||p[0];if(c)map.setView(c,14)}
 let ic={};
 async function refresh(){const t=await(await fetch("/data.json")).text();if(t==last)return;last=t;D=JSON.parse(t);
- for(const d of D){let m=M[d.id];if(d.approx){if(m){m.setMap(null);delete M[d.id]}continue}if(!m){m=M[d.id]=new google.maps.Marker({map});m.addListener("click",()=>show(D.find(x=>x.id==d.id)))}
-  m.setOptions({position:d,icon:ic[d.status],title:`${d.name}, ${L[d.status]}`,zIndex:d.status==U?1:5})}}
-async function init(){map=new google.maps.Map($("map"),{center:{lat:41.045,lng:29.01},zoom:12,mapTypeControl:false,cameraControlOptions:{position:google.maps.ControlPosition.RIGHT_CENTER},zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_CENTER},streetViewControl:false,restriction:{latLngBounds:{south:40.72,north:41.69,west:27.95,east:29.98},strictBounds:true},styles:[{stylers:[{saturation:-75},{lightness:12}]},{featureType:"poi",stylers:[{visibility:"off"}]},{featureType:"transit",stylers:[{visibility:"off"}]}]});
- const edge=(await(await fetch("/istanbul.json")).json()).map(([lat,lng])=>({lat,lng})),box=[[39,25],[39,33],[43,33],[43,25]].map(([lat,lng])=>({lat,lng}));
- const area=r=>r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p.lng*q.lat-q.lng*p.lat},0);if(area(edge)>0==area(box)>0)edge.reverse();
- new google.maps.Polygon({map,paths:[box,edge],fillColor:"#eceff1",fillOpacity:1,strokeColor:"#9aa5ad",strokeWeight:1,clickable:false,geodesic:false});
- for(const s in S){const z=s==U?14:20;ic[s]={url:"data:image/svg+xml,"+encodeURIComponent(svg(s,z)),anchor:new google.maps.Point(z/2,z/2)}}
- ring=new google.maps.Marker({map,visible:false,clickable:false,zIndex:9,icon:{path:google.maps.SymbolPath.CIRCLE,scale:17,strokeColor:"#17495c",strokeWeight:3,fillOpacity:0}});
+ for(const d of D){let m=M[d.id];if(d.approx){if(m){m.remove();delete M[d.id]}continue}
+  if(!m){m=M[d.id]=F.marker(d,{icon:ic[d.status],keyboard:false}).addTo(map);m.on("click",()=>show(D.find(x=>x.id==d.id)))}
+  m.setLatLng(d);m.setIcon(ic[d.status]);m.getElement()?.setAttribute("title",`${d.name}, ${L[d.status]}`);m.options.title=`${d.name}, ${L[d.status]}`}}
+async function init(){const lim=F.latLngBounds([40.72,27.95],[41.69,29.98]);
+ map=F.map("map",{center:[41.045,29.01],zoom:12,maxBounds:lim,maxBoundsViscosity:1,zoomControl:false});const fit=()=>map.setMinZoom(map.getBoundsZoom(lim,true));fit();map.on("resize",fit);
+ F.control.zoom({position:"topright",zoomInTitle:"Yakınlaş",zoomOutTitle:"Uzaklaş"}).addTo(map);map.attributionControl.setPrefix(false);
+ const osm='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a>',gl=()=>{try{return!!document.createElement("canvas").getContext("webgl2")}catch{return false}};
+ if(gl())F.maplibreGL({style:"/harita.json",attributionControl:false}).addTo(map);else F.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(map);
+ map.setMaxZoom(19);map.attributionControl.addAttribution((gl()?'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> ':"")+osm);
+ const edge=await(await fetch("/istanbul.json")).json();
+ F.polygon([[[30,10],[30,50],[50,50],[50,10]],edge],{fillColor:"#eceff1",fillOpacity:1,color:"#9aa5ad",weight:1,interactive:false,smoothFactor:.5}).addTo(map);
+ for(const s in S){const z=s==U?14:20;ic[s]=F.icon({iconUrl:"data:image/svg+xml,"+encodeURIComponent(svg(s,z)),iconSize:[z,z]})}
+ ring=F.circleMarker([41,29],{radius:17,color:"#17495c",weight:3,fill:false,interactive:false});
  $("legend").innerHTML=Object.keys(S).filter(s=>s!=U).map(s=>`<label><input type="checkbox" value="${s}">${svg(s)}<span>${L[s]}</span><b data-s="${s}"></b></label>`).join("");
  await refresh();const fill=(id,k,all)=>$(id).innerHTML=`<option value="">${all}</option>`+[...new Set(D.map(d=>d[k]))].sort((a,b)=>a.localeCompare(b,"tr")).map(x=>`<option>${esc(x)}</option>`).join("");
  fill("cat","cat","Tüm mutfaklar");fill("dist","district","Tüm semtler");
@@ -110,11 +115,11 @@ async function init(){map=new google.maps.Map($("map"),{center:{lat:41.045,lng:2
 fetch("/kaynak.json").then(r=>r.json()).then(k=>{if(k.cover){$("cite").className="has";$("cite").setAttribute("aria-label","Kaynakça");$("cite").innerHTML='<img src="/kapak.jpg" alt="">'}
  $("sb").innerHTML=`${k.cover?`<img src="/kapak.jpg" alt="${esc(k.fields.Eser)} kapağı">`:""}<dl>${Object.entries(k.fields).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
  <p>Mekân listesi, 2005 bilgileri ve tanıtım yazıları bu kitaptan alınmıştır. Kitabın ve kapağının hakları sahiplerine aittir.</p>
- <p>Bugünkü durum bilgileri Google Haritalar, web kaynakları ve ziyaretçi bildirimlerine dayanır. İl sınırı: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a>.</p>`});
+ <p>Bugünkü durum bilgileri Google Haritalar, web kaynakları ve ziyaretçi bildirimlerine dayanır. Harita ve il sınırı: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a>.</p>`});
 const seen=()=>{try{return localStorage.getItem("intro")}catch{return null}};
 $("what").onclick=()=>$("intro").showModal();$("ix").onclick=()=>$("intro").close();$("intro").onclick=e=>{if(e.target==$("intro"))$("intro").close()};
 $("intro").onclose=()=>{try{localStorage.setItem("intro","1")}catch{}};if(!seen())$("intro").showModal();
 document.querySelectorAll(".info").forEach(b=>b.onclick=()=>{const p=$(b.getAttribute("aria-controls"));p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden)});
 $("cite").onclick=()=>$("src2").showModal();$("sx").onclick=()=>$("src2").close();$("src2").onclick=e=>{if(e.target==$("src2"))$("src2").close()};
-window.gm_authFailure=()=>$("map").textContent="Harita yüklenemedi.";
-</script><script async src="https://maps.googleapis.com/maps/api/js?key=__KEY__&loading=async&language=tr&region=TR&callback=init"></script></body></html>
+init();
+</script></body></html>
