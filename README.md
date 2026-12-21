@@ -1,29 +1,22 @@
 # İstanbul restoranları, 2005 → 2027
 
-2005 tarihli *İstanbul Kullanma Kılavuzu*'ndaki restoranların bugünkü durumunu gösteren harita.
+<img src="web/kapak.jpg" alt="İstanbul Kullanma Kılavuzu 1/2005 kapağı" width="200" align="right">
+
+2005 tarihli *İstanbul Kullanma Kılavuzu*'ndaki 598 restoran kaydı bugün ne durumda? Açık, taşınmış, isim değiştirmiş ve kapanmış yerleri gösteren harita. Ziyaretçiler puan verebilir ve bilgi gönderebilir, bilgiler yönetici onayından sonra yayımlanır.
 
 ## Çalıştırma
 
-    python3 server.py
-
-- Harita: http://localhost:8005
-- Yönetim: http://localhost:8005/admin
-
-Python 3.10 veya üstü yeterli, ek paket gerekmez. `.env` dosyasında iki satır olmalı:
+Python 3.10+ yeterli, ek paket gerekmez. `.env` dosyası oluştur:
 
     GOOGLE_PLACES_API_KEY=...
     ADMIN_PASSWORD=...
 
-## Dosyalar
+Sonra:
 
-| Yol | İçerik |
-|---|---|
-| `server.py` | Sunucu: harita, bildirimler, puanlar, yönetim |
-| `web/` | Sayfalar, kapak ve il sınırı (© OpenStreetMap katkıcıları, ODbL) |
-| `data/places.json` | 598 mekân. `_` ile başlayan alanlar yalnızca yönetim panelinde görünür, `_gid` Google kayıt numarasıdır |
-| `data/kaynak.json` | Kaynakça penceresi, boş alanlar gösterilmez |
-| `data/app.db` | Bildirimler ve puanlar. Yedeği alınmalı, repoya girmez |
-| `arsiv/` | Repoda yok, yalnızca yerelde. Uygulamanın kullanmadığı kaynaklar: kitabın taraması ve metni, tüm mekânların tablosu (`venues.csv`, kafe ve barlar dahil), durum kontrolü (`status.csv`) |
+    python3 server.py
 
-Bir mekânı elle düzeltmek için `data/places.json` dosyasını değiştirip sunucuyu yeniden başlat.
-Durumlar Aralık 2026'da kontrol edildi. Google, koordinatlarının uzun süre saklanmasına izin vermez (yaklaşık 30 gün).
+Harita http://localhost:8005, yönetim http://localhost:8005/admin adresinde açılır.
+
+## Lisans
+
+Kod [MIT](LICENSE) lisanslıdır. Lisans şunları kapsamaz: kitabın kapağı ve tanıtım yazıları (hakları sahiplerine aittir), Google Haritalar verileri ve il sınırı (© OpenStreetMap katkıcıları, ODbL).
